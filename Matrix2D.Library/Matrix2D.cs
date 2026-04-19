@@ -24,4 +24,13 @@ public class Matrix2D
         C = 0;
         D = 1;
     }
+
+    public static Matrix2D Id { get; } = new Matrix2D();
+
+    public static Matrix2D Zero { get; } = new Matrix2D(0, 0, 0, 0);
+
+    public override string ToString()
+    {
+        return $"[[{A}, {B}], [{C}, {D}]]";
+    }
 }
