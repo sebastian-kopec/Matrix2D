@@ -108,4 +108,21 @@ public class Matrix2D : IEquatable<Matrix2D>
         if (matrix is null) throw new ArgumentNullException(nameof(matrix));
         return new Matrix2D(-matrix.A, -matrix.B, -matrix.C, -matrix.D);
     }
+
+    public static Matrix2D Transpose(Matrix2D matrix)
+    {
+        if (matrix is null) throw new ArgumentNullException(nameof(matrix));
+        return new Matrix2D(matrix.A, matrix.C, matrix.B, matrix.D);
+    }
+
+    public static int Determinant(Matrix2D matrix)
+    {
+        if (matrix is null) throw new ArgumentNullException(nameof(matrix));
+        return matrix.A * matrix.D - matrix.B * matrix.C;
+    }
+
+    public int Det()
+    {
+        return A * D - B * C;
+    }
 }
