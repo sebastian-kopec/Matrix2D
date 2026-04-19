@@ -125,4 +125,40 @@ public class Matrix2D : IEquatable<Matrix2D>
     {
         return A * D - B * C;
     }
+
+    public static explicit operator int[,](Matrix2D matrix)
+    {
+        if (matrix is null) throw new ArgumentNullException(nameof(matrix));
+        return new int[,] { { matrix.A, matrix.B }, { matrix.C, matrix.D } };
+    }
+
+    public static Matrix2D Parse(string s)
+    {
+        if (s == null) throw new ArgumentNullException(nameof(s));
+        string t = s.Trim();
+        if (!t.StartsWith("[[") || !t.EndsWith("]]")) throw new FormatException();
+        t = t.Substring(2, t.Length - 4);
+        string[] parts = t.Split(new string[] { "], [" }, StringSplitOptions.None);
+        if (parts.Length != 2) throw new FormatException();
+        string[] row1 = parts[0].Split(',');
+        string[] row2 = parts[1].Split(',');
+        if (row1.Length != 2 || row2.Length != 2) throw new FormatException();
+        try
+        {
+            return new Matrix2D(
+                int.Parse(row1[0].Trim()),
+                int.Parse(row1[1].Trim()),
+                int.Parse(row2[0].Trim()),
+                int.Parse(row2[1].Trim())
+            );
+        }
+        catch (FormatException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            throw new FormatException("Invalid format", ex);
+        }
+    }
 }
