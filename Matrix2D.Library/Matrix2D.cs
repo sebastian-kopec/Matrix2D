@@ -64,4 +64,48 @@ public class Matrix2D : IEquatable<Matrix2D>
     {
         return !(left == right);
     }
+
+    public static Matrix2D operator +(Matrix2D left, Matrix2D right)
+    {
+        if (left is null) throw new ArgumentNullException(nameof(left));
+        if (right is null) throw new ArgumentNullException(nameof(right));
+        return new Matrix2D(left.A + right.A, left.B + right.B, left.C + right.C, left.D + right.D);
+    }
+
+    public static Matrix2D operator -(Matrix2D left, Matrix2D right)
+    {
+        if (left is null) throw new ArgumentNullException(nameof(left));
+        if (right is null) throw new ArgumentNullException(nameof(right));
+        return new Matrix2D(left.A - right.A, left.B - right.B, left.C - right.C, left.D - right.D);
+    }
+
+    public static Matrix2D operator *(Matrix2D left, Matrix2D right)
+    {
+        if (left is null) throw new ArgumentNullException(nameof(left));
+        if (right is null) throw new ArgumentNullException(nameof(right));
+        return new Matrix2D(
+            left.A * right.A + left.B * right.C,
+            left.A * right.B + left.B * right.D,
+            left.C * right.A + left.D * right.C,
+            left.C * right.B + left.D * right.D
+        );
+    }
+
+    public static Matrix2D operator *(int k, Matrix2D matrix)
+    {
+        if (matrix is null) throw new ArgumentNullException(nameof(matrix));
+        return new Matrix2D(k * matrix.A, k * matrix.B, k * matrix.C, k * matrix.D);
+    }
+
+    public static Matrix2D operator *(Matrix2D matrix, int k)
+    {
+        if (matrix is null) throw new ArgumentNullException(nameof(matrix));
+        return new Matrix2D(matrix.A * k, matrix.B * k, matrix.C * k, matrix.D * k);
+    }
+
+    public static Matrix2D operator -(Matrix2D matrix)
+    {
+        if (matrix is null) throw new ArgumentNullException(nameof(matrix));
+        return new Matrix2D(-matrix.A, -matrix.B, -matrix.C, -matrix.D);
+    }
 }
