@@ -2,7 +2,7 @@ using System;
 
 namespace Matrix2D.Library;
 
-public class Matrix2D
+public class Matrix2D : IEquatable<Matrix2D>
 {
     public readonly int A;
     public readonly int B;
@@ -32,5 +32,36 @@ public class Matrix2D
     public override string ToString()
     {
         return $"[[{A}, {B}], [{C}, {D}]]";
+    }
+
+    public bool Equals(Matrix2D? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        return A == other.A && B == other.B && C == other.C && D == other.D;
+    }
+
+    public override bool Equals(object? obj)
+    {
+        if (obj is null) return false;
+        if (ReferenceEquals(this, obj)) return true;
+        if (obj.GetType() != this.GetType()) return false;
+        return Equals((Matrix2D)obj);
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(A, B, C, D);
+    }
+
+    public static bool operator ==(Matrix2D? left, Matrix2D? right)
+    {
+        if (left is null) return right is null;
+        return left.Equals(right);
+    }
+
+    public static bool operator !=(Matrix2D? left, Matrix2D? right)
+    {
+        return !(left == right);
     }
 }
