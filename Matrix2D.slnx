@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Matrix2D.App/Matrix2D.App.csproj" />
+  <Project Path="Matrix2D.Library/Matrix2D.Library.csproj" />
+  <Project Path="Matrix2D.Tests/Matrix2D.Tests.csproj" />
+</Solution>
